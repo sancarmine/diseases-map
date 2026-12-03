@@ -2,7 +2,8 @@ node_modules/
 # 빌드 결과물: GitHub Releases에 올려서 배포
 release/
 dist/
-.claude/
+.claude/*
+!.claude/launch.json
 app/_test/
 app/_release-check.html
 *.log
