@@ -71,3 +71,16 @@ npm run build:electron  # (선택) release/DiseaseMap-electron.exe: Edge가 필�
 - 지도 데이터
   - 세계지도·한반도 시도 경계: [Natural Earth](https://www.naturalearthdata.com/) (public domain). 세계지도는 world-atlas, 한반도는 [ne_10m_admin_1_states_provinces.geojson](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson)
   - 남한 시군구 위치·독도: 통계청 통계지리정보서비스 2018 (공공누리 제1유형, 출처 표시), [southkorea-maps](https://github.com/southkorea/southkorea-maps)의 [skorea-municipalities-2018-topo-simple.json](https://raw.githubusercontent.com/southkorea/southkorea-maps/master/kostat/2018/json/skorea-municipalities-2018-topo-simple.json)
+
+## 라이선스
+
+이 프로그램의 코드는 [MIT 라이선스](LICENSE)로 공개합니다. 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있으며, 그때 저작권 표시와 라이선스 문구를 함께 넣어 주면 됩니다.
+
+함께 들어 있는 라이브러리와 지도 데이터는 각자의 라이선스를 따릅니다.
+
+| 구성 요소 | 위치 | 라이선스 |
+|---|---|---|
+| [D3](https://d3js.org) 7.9.2, [d3-geo-projection](https://github.com/d3/d3-geo-projection) 4.0.1, [topojson-client](https://github.com/topojson/topojson-client) 3.1.0 | `app/vendor/` | ISC |
+| [SheetJS](https://sheetjs.com) xlsx 0.18.5 | `app/vendor/` | Apache-2.0 |
+| [Natural Earth](https://www.naturalearthdata.com/) 지도 데이터 ([world-atlas](https://github.com/topojson/world-atlas) 2.0.2 포함) | `app/data/world-data.js`, `app/data/korea-data.js` | public domain (world-atlas는 ISC) |
+| 통계청 통계지리정보서비스 2018 시군구 경계 | `app/data/korea-data.js` | 공공누리 제1유형 (출처 표시) |

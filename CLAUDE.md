@@ -48,4 +48,4 @@ WOAH 질병 발생 엑셀을 세계지도/한반도 지도에 색 점(닷)으로
 ## 기타
 
 - 커밋 작성자는 GitHub noreply 주소(`150220345+sancarmine@users.noreply.github.com`)를 저장소 로컬 설정으로 씁니다. 새 PC에서도 `git config user.email`을 같은 값으로 두세요.
-- 지도 데이터 출처 표기(Natural Earth, 통계청 2018 공공누리 제1유형)는 README에 있으니 데이터를 바꾸면 함께 고치세요.
+- 라이선스는 MIT(`LICENSE`)입니다. README의 **라이선스** 표에 함께 들어 있는 라이브러리·지도 데이터와 각각의 라이선스를 적어 두었으니, `app/vendor`나 `app/data`에 새 외부 자료를 넣거나 버전을 바꾸면 그 표와 지도 데이터 출처 표기도 함께 고치세요.
