@@ -1,0 +1,59 @@
+{
+  "name": "diseases-map",
+  "version": "1.0.0",
+  "description": "WOAH 질병 발생 지도 - 엑셀 데이터를 세계지도에 표시",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "serve": "node scripts/serve.js",
+    "build:data": "node scripts/build-data.js",
+    "build:exe": "node scripts/build-exe.js",
+    "build:html": "node scripts/build-html.js",
+    "build:electron": "node scripts/build-electron.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "d3": "^7.9.2",
+    "d3-geo-projection": "^4.0.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
+    "xlsx": "^0.18.5",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "DiseaseMap",
+  "build": {
+    "appId": "local.diseasemap",
+    "productName": "DiseaseMap",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/icon.png",
+      "app/**/*",
+      "!app/_test/**"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "DiseaseMap-${version}-portable.exe"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "copyright": "",
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ]
+  },
+  "private": true,
+  "author": "DiseaseMap"
+}
