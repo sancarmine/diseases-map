@@ -49,4 +49,4 @@ Claude와의 대화 기록은 PC마다 따로라서 다른 PC로 넘어가지 �
 - 2026-12-03 지도 색·닷 색 선택 속도 개선
 - 2026-12-03 GitHub 공개(sancarmine/diseases-map), v1.0.0 Release, CLAUDE.md, MIT 라이선스
 - 2026-12-08 다른 PC에서 이어서 작업하기: `npm run setup`, `.gitattributes`, 이 작업 기록
-- 2026-12-08 엑셀 템플릿 다운로드(시작 화면·설정), 기술문의 창(롱암몽키 로고, GitHub Issues·인스타그램 DM @10n9_arm_monkey·내용 복사). 아직 Release 안 함
+- 2026-12-08 엑셀 템플릿 다운로드(시작 화면·설정), 기술문의 창(롱암몽키 로고, GitHub Issues·인스타그램 DM @10n9_arm_monkey·내용 복사), v1.1.0 Release

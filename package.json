@@ -1,6 +1,6 @@
 {
   "name": "diseases-map",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "WOAH 질병 발생 지도 - 엑셀 데이터를 세계지도에 표시",
   "main": "main.js",
   "scripts": {
