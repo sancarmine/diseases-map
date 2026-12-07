@@ -89,7 +89,7 @@ window.DM = window.DM || {};
       if (header) { chosen = { name, rows, header, offset }; break; }
     }
     if (!chosen) {
-      throw new Error('헤더(WOAH listed Diseases / Year / Country(또는 지역·시도·시군구) / Species / Reference)를 찾지 못했습니다. 첫 줄에 열 제목이 있는지 확인하세요.');
+      throw new Error('헤더(WOAH listed Diseases / Year / Country(또는 지역·시도·시군구) / Species / Reference)를 찾지 못했습니다. 첫 줄에 열 제목이 있는지 확인하거나, 처음 화면의 엑셀 템플릿을 받아 쓰세요.');
     }
     const { rows, header } = chosen;
     const map = header.map;
@@ -126,11 +126,59 @@ window.DM = window.DM || {};
         extras,
       });
     }
-    if (!records.length) throw new Error('데이터 행이 없습니다.');
+    if (!records.length) throw new Error('데이터 행이 없습니다. 열 제목 아래 행에 발생 기록을 적어 주세요.');
     return {
       sheetName: chosen.name,
       columns: Object.fromEntries(Object.entries(map).map(([k, c]) => [k, cellText(headerRow[c])])),
       records,
     };
+  };
+
+  // ---------- empty template to fill in ----------
+  // Sheet 1 "데이터" holds only the header row, so the file is ready to fill and upload. Sheet 2
+  // "작성 방법" explains each column and shows format examples (the parser reads the first sheet
+  // that has a header row, so the examples are never loaded by accident).
+  DM.XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  DM.makeTemplate = (family) => {
+    const korea = family === 'korea';
+    const head = ['WOAH listed Diseases', 'Year', korea ? 'Region' : 'Country', 'Species', 'Reference'];
+    const widths = [{ wch: 30 }, { wch: 12 }, { wch: korea ? 30 : 24 }, { wch: 26 }, { wch: 34 }];
+    const examples = korea ? [
+      ['African swine fever', 2019, '경기도 파주시', 'Sus scrofa', '보고서·논문 이름', '기본 형식: 시도 + 시군구'],
+      ['', 2020, '강원 화천', 'Sus scrofa', '', '질병명을 비우면 바로 위 행과 같은 질병 · 시도 약칭도 인식'],
+      ['Foot and mouth disease', '2010~2011', 'Gyeonggi-do Icheon', 'Bos taurus', '', '범위 연도 · 로마자 지명'],
+      ['Rabies', '', '강원도', 'Canis lupus familiaris', '', '시도만 적으면 시도 가운데 · 연도를 모르면 비움(점선 테두리)'],
+      ['Brucellosis', '1979~', '북한', 'Bos taurus', '', '나라 이름만 적으면 나라 가운데'],
+    ] : [
+      ['African swine fever', 2019, 'Korea', 'Sus scrofa', '보고서·논문 이름', '기본 형식'],
+      ['', 2020, 'Viet Nam', 'Sus scrofa', '', '질병명을 비우면 바로 위 행과 같은 질병'],
+      ['Foot and mouth disease', '1999~2003', 'Spain, France', 'Bos taurus', '', '범위 연도 · 여러 나라는 쉼표로 나눔'],
+      ['Rabies', '', '일본', 'Canis lupus familiaris', '', '연도를 모르면 비움(점선 테두리) · 한글 국가명 가능'],
+      ['Bluetongue', '1979~', 'Austrailia', 'Ovis aries', '', '흔한 오타는 자동 보정 (Austrailia → Australia)'],
+    ];
+    const guide = [
+      [`WOAH 질병 발생 지도 — 엑셀 작성 방법 (${korea ? '한반도 지도' : '세계지도'})`],
+      [],
+      ['1. 첫 번째 시트(데이터)의 1행 열 제목은 그대로 두고, 2행부터 한 줄에 발생 기록 하나씩 적습니다.'],
+      ['2. 열 순서는 바꿔도 됩니다. 열을 더 넣으면(예: 추가 참고문헌, 비고) 지도에서 닷을 눌렀을 때 함께 보입니다.'],
+      ['3. WOAH listed Diseases: 질병명. 위 행과 같은 질병이면 비워 두거나 셀을 병합해도 됩니다. 질병 7개까지 무지개색이 정해집니다.'],
+      ['4. Year: 2019, 1999~2003, 1979~ 처럼 적습니다. 1990년 이전은 연하게, 1990~2009는 중간, 2010 이후는 진하게 표시합니다(설정에서 변경).'],
+      korea
+        ? ['5. Region: 경기도 화성시, 충북 음성, Gyeonggi-do Hwaseong처럼 시도·시군구를 적습니다. 열을 시도와 시군구 둘로 나눠도 됩니다(열 제목: 시도, 시군구).']
+        : ['5. Country: 영어 또는 한글 국가명을 적습니다. 흔한 오타는 자동으로 고치고, 여러 나라는 쉼표로 나눕니다(예: Spain, France).'],
+      ['6. Species: 종(숙주) · Reference: 참고자료. 비워 둬도 됩니다.'],
+      [],
+      ['아래는 작성 형식을 보여 주는 예시이며 실제 발생 기록이 아닙니다.'],
+      [...head, '설명'],
+      ...examples,
+    ];
+    const wb = XLSX.utils.book_new();
+    const data = XLSX.utils.aoa_to_sheet([head]);
+    data['!cols'] = widths;
+    XLSX.utils.book_append_sheet(wb, data, '데이터');
+    const help = XLSX.utils.aoa_to_sheet(guide);
+    help['!cols'] = [...widths, { wch: 52 }];
+    XLSX.utils.book_append_sheet(wb, help, '작성 방법');
+    return new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array', compression: true })], { type: DM.XLSX_MIME });
   };
 })();

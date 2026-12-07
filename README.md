@@ -26,6 +26,7 @@
 
 - **시작 화면**: 처음 열면 ① 세계지도 / 한반도 중 하나를 고르고 ② 엑셀을 올리는 창이 뜹니다. 왼쪽 위 제목을 누르면 언제든 다시 열 수 있고, 이전에 올린 파일로 바로 계속할 수도 있습니다.
 - **엑셀 업로드**: 버튼 또는 창에 끌어다 놓기. `.xlsx .xls .csv` 지원, 헤더 위치 자동 인식, 병합 셀 처리
+- **엑셀 템플릿**: 시작 화면(또는 설정 → 위치 / 데이터)에서 고른 지도에 맞는 빈 엑셀을 받을 수 있음. 첫 시트에 열 제목만 들어 있어 채워서 바로 올리면 되고, 둘째 시트 "작성 방법"에 열별 설명과 작성 예시가 있음
 - **닷 색상**: 질병 7개에 무지개색(빨·주·노·초·파·남·보)이 정해지고, 발생 연도에 따라 농도가 달라짐
   - 1990년 이전 → 연하게 · 1990~2009 → 중간 · 2010 이후 → 진하게 (설정에서 기준 연도 변경 가능)
   - `1999~2003`처럼 범위로 적힌 연도는 시작 연도 기준 (설정에서 마지막 연도로 변경 가능), 연도가 비어 있으면 점선 테두리
@@ -44,6 +45,7 @@
 - **범례 클릭**: 해당 질병 표시/숨김 (숨긴 질병은 다운로드 이미지에서도 빠짐)
 - **지도 변경**: 샘플 이미지 지도 / 벡터 지도(투영법 10종, 중심 경도, 색상) / 한반도 벡터 지도(색상, 시도 경계·휴전선·시도 이름·주변국 표시) / 내 이미지 지도 추가(투영법·위치 자동 맞춤 + 수동 미세 조정)
 - **지도 다운로드**: PNG·JPG(1~4배 해상도) 또는 SVG(벡터). 논문용 고해상도 그림은 벡터 지도를 추천
+- **기술문의**: 오른쪽 위 **기술문의** 버튼(또는 시작 화면 아래)에서 롱암몽키에 오류 신고·사용 방법·기능 제안을 보낼 수 있음. 문의 유형·제목·내용을 쓰면 프로그램 버전·브라우저·지도 종류·데이터 건수(파일 이름·경로는 빼고)를 함께 붙여 **GitHub에 올리기**(공개 게시판)나 **인스타그램 DM**([@10n9_arm_monkey](https://www.instagram.com/10n9_arm_monkey/), 내용을 복사해 두고 DM 창을 열어 줌), **내용 복사**로 보냄. 작성 중인 내용은 창을 닫아도 남아 있음
 
 ## 개발
 
@@ -60,6 +62,8 @@ npm run build:electron  # (선택) release/DiseaseMap-electron.exe: Edge가 필�
 
 - `app/` : 프로그램 본체(HTML/JS). 라이브러리는 `app/vendor`, 지도 데이터는 `app/data`에 포함되어 오프라인에서 동작
 - `app/js/geo-data.js` : 국가별 해안 기준 좌표와 별칭(한글 국가명 포함). 지역 추가는 여기에
+- `app/js/support.js` : 엑셀 템플릿 다운로드와 기술문의 창. 문의 받는 곳은 파일 맨 위 `DM.SUPPORT`에서 바꿈(지금은 GitHub Issues와 인스타그램 DM. `email`을 채우면 메일 보내기가 생김)
+- `scripts/make-logo.ps1` : `assets/longarmmonkey-logo.webp`에서 기술문의 창 로고 `app/longarmmonkey.png`를 만듦 (`powershell -ExecutionPolicy Bypass -File scripts/make-logo.ps1`)
 - `app/js/korea.js` : 한반도 지명 사전(시도 약칭·로마자, 섬 이름 등)과 지역 인식. `app/data/korea-data.js`는 `scripts/build-korea.js`가 만든 한반도 경계 데이터
 - `launcher/DiseaseMap.cs` : exe 실행기. Windows에 들어 있는 C# 컴파일러(.NET Framework 4)로 빌드하므로 따로 설치할 것이 없음
 - `main.js`, `preload.js` : Electron 버전의 창과 "다른 이름으로 저장" 대화상자
@@ -87,3 +91,4 @@ npm run build:electron  # (선택) release/DiseaseMap-electron.exe: Edge가 필�
 | [SheetJS](https://sheetjs.com) xlsx 0.18.5 | `app/vendor/` | Apache-2.0 |
 | [Natural Earth](https://www.naturalearthdata.com/) 지도 데이터 ([world-atlas](https://github.com/topojson/world-atlas) 2.0.2 포함) | `app/data/world-data.js`, `app/data/korea-data.js` | public domain (world-atlas는 ISC) |
 | 통계청 통계지리정보서비스 2018 시군구 경계 | `app/data/korea-data.js` | 공공누리 제1유형 (출처 표시) |
+| 롱암몽키(Long Arm Monkey) 로고 | `app/longarmmonkey.png`, `assets/longarmmonkey-logo.webp` | 롱암몽키의 로고로, MIT 라이선스 대상이 아닙니다 |

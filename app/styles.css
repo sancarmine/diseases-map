@@ -43,6 +43,8 @@ body { display: flex; flex-direction: column; background: var(--bg); font-size: 
 .btn.small { height: 28px; padding: 0 10px; font-size: 13px; }
 .btn.danger { color: var(--danger); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
+/* narrow windows: 기술문의·설정 become icon buttons (name stays in the tooltip) so the toolbar keeps one line */
+@media (max-width: 979px) { .toolbar > .btn.ghost .lbl { display: none; } .toolbar > .btn.ghost { padding: 0 9px; } }
 .btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .editbar {
@@ -103,6 +105,8 @@ body.editing #legend .row { cursor: move; }
 .start-upload .cols { margin: 0 auto; }
 .start-upload .cols th, .start-upload .cols td { white-space: nowrap; }
 .big-btn { padding: 8px 22px; font-size: 14px; }
+.start-upload-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.start-upload-btns .big-btn:not(.primary) { padding: 8px 16px; }
 .start-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 @media (max-width: 640px) { .map-choice { grid-template-columns: 1fr; } .choice-thumb { height: 96px; } }
 
@@ -203,3 +207,23 @@ body.editing #legend .row { cursor: move; }
 .tag.fix { background: #eff8ff; color: #175cd3; }
 .tag.bad { background: #fef3f2; color: #b42318; }
 .tag.man { background: #f4f3ff; color: #5925dc; }
+
+/* ---------- 기술문의 (롱암몽키) ---------- */
+.support-dlg { width: min(620px, 94vw); }
+.support-brand { display: flex; gap: 18px; align-items: center; padding: 2px 2px 14px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.support-logo { width: 96px; height: auto; flex: none; }
+.support-name { font-size: 18px; font-weight: 800; }
+.support-name small { margin-left: 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.support-intro p { margin: 4px 0 8px; color: #475467; font-size: 13px; }
+.support-contacts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.support-contacts .sc { display: inline-flex; align-items: center; gap: 5px; }
+.support-contacts svg { width: 15px; height: 15px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.support-contacts a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.support-contacts a:hover { text-decoration: underline; }
+.linkbtn { border: 0; background: none; padding: 0 2px; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; }
+.field.top { align-items: start; }
+.field.top > label:first-child { padding-top: 7px; }
+.field textarea { width: 100%; min-height: 130px; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: inherit; line-height: 1.5; }
+.field label.check { display: block; padding-top: 6px; font-size: 13px; }
+.support-env { margin: 6px 0 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; font: 12px/1.6 Consolas, "Malgun Gothic", monospace; color: #475467; white-space: pre-wrap; word-break: break-all; }
+.support-dlg .dlg-foot { align-items: center; }

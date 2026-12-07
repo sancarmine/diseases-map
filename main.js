@@ -34,9 +34,9 @@ function createWindow() {
   win.removeMenu();
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
 
-  // external links open in the default browser
+  // external links open in the default browser (mailto: in the mail program)
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:/i.test(url)) shell.openExternal(url);
+    if (/^(https?|mailto):/i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
   // never navigate away from the app (e.g. a file dropped outside the drop zone)

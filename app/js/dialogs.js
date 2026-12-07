@@ -348,6 +348,7 @@ window.DM = window.DM || {};
       <div class="section-title">위치 / 데이터</div>
       <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn small" id="sMatch">지역 매칭 확인</button>
+        <button class="btn small" id="sTemplate">엑셀 템플릿 다운로드</button>
         <button class="btn small" id="sResetPins">닷 위치 모두 자동으로</button>
         <button class="btn small danger" id="sClear">불러온 데이터 지우기</button>
       </div>`;
@@ -376,6 +377,7 @@ window.DM = window.DM || {};
     });
     if ($('#sRainbow')) $('#sRainbow').onclick = () => { s.colors = {}; app.saveSettings(); app.recolorDots(); renderSettings(); };
     $('#sMatch').onclick = () => { dlgSettings.close(); openMatch(); };
+    $('#sTemplate').onclick = () => DM.downloadTemplate();
     $('#sResetPins').onclick = () => {
       if (!confirm('수동으로 옮긴 닷 위치를 모두 지우고 자동 배치로 되돌릴까요?')) return;
       app.state.pins = {}; app.state.settings[app.legendKey()] = null;
@@ -525,6 +527,7 @@ window.DM = window.DM || {};
     $('#stHint').innerHTML = korea
       ? '지역은 <b>경기도 화성시</b>, <b>충북 음성</b>, <b>Gyeonggi-do</b>처럼 적거나 <b>시도</b>·<b>시군구</b> 열을 따로 두어도 됩니다. 대한민국·북한처럼 나라 이름만 적으면 나라 가운데에 표시합니다.'
       : '지역은 국가 이름으로 적습니다. 한글 국가명과 흔한 오타도 자동으로 인식합니다.';
+    $('#btnTemplateText').textContent = `엑셀 템플릿 (${korea ? '한반도' : '세계지도'})`;
     const d = app.state.data;
     const c = $('#btnContinue');
     c.hidden = !d;

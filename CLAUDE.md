@@ -11,24 +11,26 @@ WOAH 질병 발생 엑셀을 세계지도/한반도 지도에 색 점(닷)으로
 
 ## 구조
 
-- 번들러 없음. `app/index.html`이 일반 `<script>`로 파일들을 순서대로 읽고, 모두 전역 `window.DM`에 붙습니다. **로드 순서가 의존성 순서**이므로 새 파일은 `index.html`의 적절한 위치에 추가하세요 (vendor → data → util → geo-data → excel → korea → maps → matcher → layout → app → dialogs).
+- 번들러 없음. `app/index.html`이 일반 `<script>`로 파일들을 순서대로 읽고, 모두 전역 `window.DM`에 붙습니다. **로드 순서가 의존성 순서**이므로 새 파일은 `index.html`의 적절한 위치에 추가하세요 (vendor → data → util → geo-data → excel → korea → maps → matcher → layout → app → dialogs → support).
 - `app/js/`
   - `util.js` 공용 함수, `DM.store`(localStorage, 키 접두사 `dm.`; 큰 이미지는 IndexedDB)
-  - `excel.js` 엑셀 파싱(SheetJS), 헤더 자동 인식
+  - `excel.js` 엑셀 파싱(SheetJS), 헤더 자동 인식, 빈 엑셀 템플릿 만들기(`DM.makeTemplate`: 1번 시트는 열 제목만, 2번 시트 "작성 방법"에 설명·예시)
   - `geo-data.js` 국가별 해안 기준 좌표·별칭 / `matcher.js` 국가명 인식(오타 보정)
   - `korea.js` 한반도 지형(`window.DM_KOREA` 디코딩)과 시도·시군구 지명 인식
   - `maps.js` 지도 정의·투영(`DM.buildGeo`), 배경 그리기(`DM.renderBackground`)와 색만 바꾸기(`DM.recolorBackground`)
   - `layout.js` 닷 겹침 방지 배치 / `app.js` 메인 화면·닷·범례(`DM.app`) / `dialogs.js` 시작 화면·지도 변경·설정 등 대화상자
+  - `support.js` 엑셀 템플릿 다운로드(`DM.downloadTemplate`)와 **기술문의** 창(롱암몽키). 문의 받는 곳은 맨 위 `DM.SUPPORT`이고, 사용자 결정으로 **GitHub Issues와 인스타그램 DM(@10n9_arm_monkey)**을 씁니다(`email`은 비워 둠, 채우면 메일 보내기와 회신 연락처 칸이 생김). 오프라인 앱이라 직접 전송하지 않습니다. GitHub은 새 이슈 페이지를 내용이 채워진 채로 열고, 인스타그램은 링크에 글을 넣을 수 없어 내용을 클립보드에 복사한 뒤 `ig.me/m/<계정>` DM 창을 엽니다(복사가 먼저여야 함: 새 창이 뜨면 페이지 포커스가 없어 복사가 실패)
 - `app/vendor/`는 node_modules에서 복사한 라이브러리(d3 7.9, d3-geo-projection, topojson-client, xlsx). 오프라인 동작을 위해 **CDN을 쓰지 말고** 여기에 둡니다.
 - `app/data/`는 생성된 파일이지만 커밋합니다(다시 만들려면 원본 데이터가 필요해서).
   - `world-data.js` ← `npm run build:data` (node_modules/world-atlas)
   - `sample-map.js` ← 같은 명령, `assets/sample-world.webp`(사용자가 준 샘플 지도 이미지)
+- `app/longarmmonkey.png`(기술문의 창 로고) ← `powershell -ExecutionPolicy Bypass -File scripts/make-logo.ps1`, `assets/longarmmonkey-logo.webp`(사용자가 준 롱암몽키 로고, 배경 투명). 여백을 자르고 320px로 줄여 검정+투명으로 저장합니다. Windows 기본 코덱(WIC)을 써서 설치할 것이 없습니다.
   - `korea-data.js` ← `scripts/build-korea.js` + 내려받은 원본 2개 (출처·URL은 README와 스크립트 머리말)
 
 ## 실행·빌드·배포
 
 - 개발 확인: `npm run serve` → http://127.0.0.1:5317 (`app/`을 그대로 서비스). 미리보기 창 설정은 `.claude/launch.json`의 `disease-map`.
-- `npm run build:html` → `release/DiseaseMap.html`: CSS·JS·아이콘을 모두 인라인한 파일 하나. 외부 참조가 남으면 빌드가 실패합니다.
+- `npm run build:html` → `release/DiseaseMap.html`: CSS·JS·아이콘·`index.html`의 `<img>`를 모두 인라인한 파일 하나. 외부 참조가 남으면 빌드가 실패합니다. `<meta name="app-version">`에 `package.json`의 `version`을 넣습니다(기술문의 창의 사용 환경에 표시, 개발 서버는 "개발 버전").
 - `npm run build:exe` → html을 먼저 만든 뒤 `launcher/DiseaseMap.cs`를 **Windows에 기본 포함된 .NET Framework 4 csc.exe**로 컴파일해 html을 리소스로 넣습니다. Windows에서만 됩니다. exe 파일 버전은 `package.json`의 `version`을 씁니다.
 - exe 동작: 실행하면 html을 `%LOCALAPPDATA%\DiseaseMap\DiseaseMap.html`에 쓰고(내용이 같으면 생략), Edge를 `--app` + 전용 프로필(`%LOCALAPPDATA%\DiseaseMap\Browser`, 동기화·자동 로그인 끔)로 엽니다. 그래서 exe·html·개발 서버의 저장 데이터(설정, 수정한 닷 위치)는 서로 따로입니다.
 - `release/`는 git에 올리지 않습니다. 배포는 GitHub Release로 하며, README의 다운로드 링크는 `releases/latest/download/DiseaseMap.exe|html`이라 최신 Release를 자동으로 가리킵니다.
