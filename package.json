@@ -4,6 +4,7 @@
   "description": "WOAH 질병 발생 지도 - 엑셀 데이터를 세계지도에 표시",
   "main": "main.js",
   "scripts": {
+    "setup": "node scripts/setup.js",
     "start": "electron .",
     "serve": "node scripts/serve.js",
     "build:data": "node scripts/build-data.js",
@@ -12,6 +13,9 @@
     "build:electron": "node scripts/build-electron.js"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "type": "commonjs",
   "devDependencies": {
     "d3": "^7.9.2",

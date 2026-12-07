@@ -1,0 +1,10 @@
+# 어느 PC(Windows/Mac, git 설정과 관계없이)에서 받아도 같은 줄바꿈(LF)으로 받게 해서
+# release/DiseaseMap.html 빌드 결과가 PC마다 달라지지 않게 한다.
+* text=auto eol=lf
+# Windows 배치 파일은 CRLF여야 안전하게 실행된다.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.webp binary
+*.xlsx binary

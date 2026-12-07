@@ -48,7 +48,9 @@
 ## 개발
 
 ```powershell
-npm install
+git clone https://github.com/sancarmine/diseases-map
+cd diseases-map
+npm run setup        # 처음 한 번: 패키지 설치, git 작성자 설정, 빌드 도구 확인
 npm run serve        # http://127.0.0.1:5317 에서 브라우저로 확인
 npm run build:exe    # release/DiseaseMap.html + release/DiseaseMap.exe (html을 담은 실행기)
 npm run build:html   # release/DiseaseMap.html 만
@@ -62,6 +64,7 @@ npm run build:electron  # (선택) release/DiseaseMap-electron.exe: Edge가 필�
 - `launcher/DiseaseMap.cs` : exe 실행기. Windows에 들어 있는 C# 컴파일러(.NET Framework 4)로 빌드하므로 따로 설치할 것이 없음
 - `main.js`, `preload.js` : Electron 버전의 창과 "다른 이름으로 저장" 대화상자
 - `질병지도 실행 (Edge).cmd` : 개발 폴더의 `app/`을 Edge 앱 창으로 여는 바로가기
+- `CLAUDE.md`, `docs/HISTORY.md` : 다른 PC에서 Claude로 이어서 작업할 때 Claude가 읽는 작업 안내서와 지금까지의 작업 기록
 - `release/`는 빌드 결과물이라 저장소에 올리지 않습니다. 새 버전은 빌드한 뒤 GitHub Release로 올리면 위 다운로드 링크가 자동으로 새 파일을 가리킵니다.
 
   ```powershell

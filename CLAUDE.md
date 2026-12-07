@@ -2,6 +2,13 @@
 
 WOAH 질병 발생 엑셀을 세계지도/한반도 지도에 색 점(닷)으로 찍는 **오프라인 단일 HTML 앱**과, 그 HTML을 Edge 앱 창으로 여는 **Windows exe 실행기**입니다. 사용자는 한국어 사용자이고 화면 문구·README도 한국어입니다. 기능 설명은 README.md를 보세요.
 
+## 이어서 작업하기
+
+- 이전 대화 기록은 다른 PC로 넘어오지 않습니다. 지금까지의 요청, 결정과 이유, 남은 일은 **`docs/HISTORY.md`**에 있으니 작업 전에 읽으세요. 큰 작업을 마치면 그 파일의 **진행 기록**에 한두 줄 더하고, 결정이 바뀌면 표도 고치세요.
+- 새 PC 준비: `git clone https://github.com/sancarmine/diseases-map` → 그 폴더에서 `npm run setup`. setup은 git 작성자를 GitHub CLI 로그인 계정의 noreply 주소로 설정하고, `npm ci`(Electron 실행 파일 제외, 필요하면 `--electron`)를 하고, exe 빌드 도구와 GitHub 로그인을 확인합니다.
+- 두 PC를 오가므로 작업 시작 전에 `git pull`, 끝나면 커밋·푸시합니다. 커밋·푸시는 사용자가 요청할 때만 합니다.
+- `build:html`, `build:exe`, `serve`는 node_modules 없이도 됩니다. `npm ci`가 필요한 것은 `build:data`, Electron, vendor 라이브러리 갱신뿐입니다.
+
 ## 구조
 
 - 번들러 없음. `app/index.html`이 일반 `<script>`로 파일들을 순서대로 읽고, 모두 전역 `window.DM`에 붙습니다. **로드 순서가 의존성 순서**이므로 새 파일은 `index.html`의 적절한 위치에 추가하세요 (vendor → data → util → geo-data → excel → korea → maps → matcher → layout → app → dialogs).
@@ -47,5 +54,6 @@ WOAH 질병 발생 엑셀을 세계지도/한반도 지도에 색 점(닷)으로
 
 ## 기타
 
-- 커밋 작성자는 GitHub noreply 주소(`150220345+sancarmine@users.noreply.github.com`)를 저장소 로컬 설정으로 씁니다. 새 PC에서도 `git config user.email`을 같은 값으로 두세요.
+- 커밋 작성자는 GitHub noreply 주소(`150220345+sancarmine@users.noreply.github.com`)를 저장소 로컬 설정으로 씁니다(`npm run setup`이 설정). 사용자의 실제 이메일을 커밋에 넣지 마세요.
+- 줄바꿈은 `.gitattributes`로 LF 통일(`.cmd`만 CRLF). 어느 PC에서 빌드해도 `release/DiseaseMap.html`이 같게 나옵니다.
 - 라이선스는 MIT(`LICENSE`)입니다. README의 **라이선스** 표에 함께 들어 있는 라이브러리·지도 데이터와 각각의 라이선스를 적어 두었으니, `app/vendor`나 `app/data`에 새 외부 자료를 넣거나 버전을 바꾸면 그 표와 지도 데이터 출처 표기도 함께 고치세요.
