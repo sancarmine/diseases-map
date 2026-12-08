@@ -24,8 +24,8 @@ WOAH 질병 발생 엑셀을 세계지도/한반도 지도에 색 점(닷)으로
 - `app/data/`는 생성된 파일이지만 커밋합니다(다시 만들려면 원본 데이터가 필요해서).
   - `world-data.js` ← `npm run build:data` (node_modules/world-atlas)
   - `sample-map.js` ← 같은 명령, `assets/sample-world.webp`(사용자가 준 샘플 지도 이미지)
-- `app/longarmmonkey.png`(기술문의 창 로고) ← `powershell -ExecutionPolicy Bypass -File scripts/make-logo.ps1`, `assets/longarmmonkey-logo.webp`(사용자가 준 롱암몽키 로고, 배경 투명). 여백을 자르고 320px로 줄여 검정+투명으로 저장합니다. Windows 기본 코덱(WIC)을 써서 설치할 것이 없습니다.
   - `korea-data.js` ← `scripts/build-korea.js` + 내려받은 원본 2개 (출처·URL은 README와 스크립트 머리말)
+- `app/longarmmonkey.png`(기술문의 창 로고) ← `powershell -ExecutionPolicy Bypass -File scripts/make-logo.ps1`, `assets/longarmmonkey-logo.webp`(사용자가 준 롱암몽키 로고, 배경 투명). 여백을 자르고 320px로 줄여 검정+투명으로 저장합니다. Windows 기본 코덱(WIC)을 써서 설치할 것이 없습니다.
 
 ## 실행·빌드·배포
 
